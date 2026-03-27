@@ -1,0 +1,82 @@
+@import "tailwindcss";
+/* Design tokens mapped to CSS variables for global theming */
+:root {
+  /* Brand colors (dark mode default) */
+  --color-primary: #2D6CEA; /* blue for CTAs */
+  --color-primary-light: #5EA1FF;
+  --color-secondary: #0E766E; /* teal companion */
+  --color-secondary-light: #2DD4BF;
+  --color-accent: #6D28D9; /* purple highlights */
+  --color-accent-light: #A78BFA;
+
+  /* Neutrals */
+  --color-background: #0B1220; /* deepest background */
+  --color-surface: #161E31; /* elevated surfaces */
+  --color-text: #E6E7EB; /* high-contrast text on dark */
+  --color-border: #2A3447; /* subtle borders/dividers */
+  --color-ring: #2A3447; /* neutral focus ring */
+
+  /* Shadows */
+  --shadow-color: 45, 108, 234; /* RGB of primary */
+
+  /* Gradients (generate from assigned brand colors) */
+  --gradient-primary-accent: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  --gradient-primary-secondary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+}
+
+/* Light theme overrides */
+:root[data-theme='light'] {
+  --color-background: #FFFFFF;
+  --color-surface: #F3F4F6;
+  --color-text: #111827;
+  --color-border: #E5E7EB;
+  --color-ring: #E5E7EB;
+}
+
+/* Global element resets and base styles */
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Noto Sans, "Apple Color Emoji", "Segoe UI Emoji";
+  background: var(--color-background);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-light);
+  border-radius: 4px;
+}
+
+/* Utility helpers that may be reused */
+.shadow-primary {
+  box-shadow: 0 10px 20px rgba(var(--shadow-color), 0.25);
+}
+
+.glass-surface {
+  background: color-mix(in oklab, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+/***** Component tokens *****/
+/**** Inputs ****/
+.input-focus-primary:focus-within {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
